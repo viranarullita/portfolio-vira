@@ -230,6 +230,6 @@ export const profile = {
   title: "Fullstack Developer | D3 Manajemen Informatika",
   email: "viranarullita3@gmail.com",
   lokasi: "Bandung, Jawa Barat, Indonesia",
-  foto: "/Foto.png",
+  foto: "/Foto.jpeg",
   image: "/me.jpeg",
 };
