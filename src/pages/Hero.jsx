@@ -51,16 +51,16 @@ export default function Hero() {
           className="flex justify-center lg:order-2"
         >
           <div
-            className="relative w-52 sm:w-64 aspect-[4/5] lg:w-full lg:aspect-auto
-             rounded-t-[6.5rem] sm:rounded-t-[8rem] lg:rounded-t-[12rem] rounded-b-3xl
-             bg-gradient-to-b from-teal-400 via-blue-400 to-purple-500
-             shadow-2xl shadow-blue-500/20"
+            className="relative w-52 sm:w-64 lg:w-80 xl:w-96 aspect-[4/5]
+                       rounded-t-[6.5rem] sm:rounded-t-[8rem] lg:rounded-t-[10rem] xl:rounded-t-[12rem] rounded-b-3xl
+                       bg-gradient-to-b from-teal-400 via-blue-400 to-purple-500
+                       shadow-2xl shadow-blue-500/20"
           >
             <img
               src={profile.foto}
               alt={profile.nama}
               className="absolute top-1 left-1 w-[calc(100%-0.5rem)] h-[calc(100%-0.5rem)] object-cover object-top
-               rounded-t-[6.25rem] sm:rounded-t-[7.75rem] lg:rounded-t-[11.75rem] rounded-b-[1.25rem]"
+                         rounded-t-[6.25rem] sm:rounded-t-[7.75rem] lg:rounded-t-[9.75rem] xl:rounded-t-[11.75rem] rounded-b-[1.25rem]"
             />
           </div>
         </Motion.div>
