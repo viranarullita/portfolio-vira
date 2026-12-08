@@ -244,6 +244,7 @@ export default function Hero() {
                       "ASP.NET Core MVC",
                       "Entity Framework",
                       "LINQ",
+                      "Blazor",
                       "REST API",
                       "ReactJS",
                       "JavaScript",
@@ -252,6 +253,7 @@ export default function Hero() {
                       "Tailwind CSS",
                       "MySQL",
                       "SQL Server",
+                      "PostgreSQL",
                     ].map((tech) => (
                       <span
                         key={tech}
