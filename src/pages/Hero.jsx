@@ -1,196 +1,103 @@
 import { motion as Motion } from "framer-motion";
 import { profile } from "../data";
-import { FaArrowRight, FaFolderOpen } from "react-icons/fa";
+import { FaEnvelope, FaFolderOpen } from "react-icons/fa";
 
-// Update 25 September 2026 By Afi
 import { Link } from "react-router-dom";
 
 export default function Hero() {
-  const fullText = `I'm ${profile.nama}`;
-  const letters = fullText.split("");
-
   return (
     <>
       <section
         id="home"
-        className="relative px-6 sm:px-8 py-12 sm:py-16 lg:py-20 max-w-7xl mx-auto 
-                   grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center overflow-hidden"
+        className="relative max-w-6xl mx-auto px-2 sm:px-8 pt-4 pb-12 lg:py-20
+                   grid grid-cols-1 lg:grid-cols-[1.35fr_1fr] gap-8 lg:gap-16 items-center"
       >
-        <div className="absolute inset-0 -z-10 pointer-events-none">
-          <div
-            className="absolute -top-20 -left-20 w-72 h-72 
-                       bg-teal-500/10 rounded-full blur-3xl"
-          />
-
-          <div
-            className="absolute top-1/3 right-0 w-72 h-72 
-                       bg-purple-500/10 rounded-full blur-3xl"
-          />
-        </div>
-
-        {/* Foto */}
         <Motion.div
-          initial={{ scale: 0.9, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
-          className="relative flex justify-center order-1 lg:order-2"
+          className="flex justify-center lg:order-2"
         >
-          <div className="relative">
-            <div
-              className="absolute -inset-4 rounded-3xl 
-                         bg-gradient-to-r from-teal-500/20 via-blue-500/20 to-purple-500/20 
-                         blur-2xl"
+          <div
+            className="w-52 sm:w-64 lg:w-72 aspect-[4/5] p-1 rounded-t-[6.5rem] sm:rounded-t-[8rem] lg:rounded-t-[9rem] rounded-b-3xl
+                       bg-gradient-to-b from-teal-400 via-blue-400 to-purple-500
+                       shadow-2xl shadow-blue-500/20"
+          >
+            <img
+              src={profile.foto}
+              alt={profile.nama}
+              className="w-full h-full object-cover object-[68%_50%] rounded-t-[6.25rem] sm:rounded-t-[7.75rem] lg:rounded-t-[8.75rem] rounded-b-[1.25rem]"
             />
-
-            <div className="relative rounded-2xl p-[4px] overflow-hidden">
-              <div
-                className="absolute inset-0 rounded-2xl 
-                           bg-[conic-gradient(at_top_left,_#14b8a6,_#3b82f6,_#8b5cf6,_#14b8a6)] 
-                           animate-spin blur-sm opacity-80"
-                style={{ animationDuration: "8s" }}
-              />
-
-              <div
-                className="relative rounded-2xl bg-white/5 
-                           shadow-xl shadow-teal-500/30 overflow-hidden"
-              >
-                <img
-                  src={profile.foto}
-                  alt={profile.nama}
-                  className="rounded-2xl object-contain max-h-[28rem] w-auto 
-                             transition duration-700 hover:scale-105"
-                />
-              </div>
-            </div>
           </div>
         </Motion.div>
 
-        {/* Hero Content */}
-        <div className="text-center lg:text-left order-2 lg:order-1 lg:pl-8 xl:pl-12">
-          <Motion.h1
-            initial={{ x: -30, opacity: 0 }}
-            animate={{ x: 0, opacity: 1 }}
-            transition={{ duration: 0.6 }}
-            className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl 
-                       font-extrabold leading-tight"
+        <Motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.15 }}
+          className="text-center lg:text-left lg:order-1"
+        >
+          <p className="text-gray-300 text-base sm:text-xl">Halo, saya</p>
+          <h1
+            className="mt-1 text-4xl sm:text-5xl xl:text-6xl font-extrabold leading-tight
+                       bg-gradient-to-r from-teal-400 via-blue-400 to-purple-500
+                       bg-clip-text text-transparent"
           >
-            <span className="block text-gray-200 text-xl sm:text-2xl lg:text-3xl mb-2">
-              Halo,
-            </span>
+            {profile.nama}
+          </h1>
+          <p className="mt-3 text-xl sm:text-2xl font-semibold text-white">
+            Fullstack Developer
+          </p>
 
-            <span
-              className="bg-gradient-to-r from-teal-400 via-blue-400 to-purple-500 
-                         bg-clip-text text-transparent animate-gradient inline-block"
-            >
-              {letters.map((char, i) => (
-                <Motion.span
-                  key={i}
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: i * 0.05 }}
-                >
-                  {char}
-                </Motion.span>
-              ))}
-            </span>
-          </Motion.h1>
+          <p className="mt-4 text-gray-300 text-sm sm:text-base leading-relaxed max-w-xl mx-auto lg:mx-0">
+            Lulusan D3 Manajemen Informatika yang membangun aplikasi web dari
+            antarmuka hingga database, menggunakan ReactJS di frontend serta
+            ASP.NET Core atau Node.js di backend. Terbuka untuk posisi
+            Fullstack, Frontend, maupun Backend Developer.
+          </p>
 
-          <Motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.4 }}
-            className="mt-5 text-gray-300 text-sm sm:text-base 
-             max-w-xl leading-relaxed mx-auto lg:mx-0"
+          <dl
+            className="mt-6 max-w-xl mx-auto lg:mx-0 text-left rounded-2xl
+                       border border-white/10 bg-white/5 divide-y divide-white/10"
           >
-            Saya merupakan lulusan{" "}
-            <span className="text-teal-300 font-medium">
-              D3 Manajemen Informatika
-            </span>{" "}
-            dengan pengalaman di bidang{" "}
-            <span className="text-sky-300 font-medium">
-              pengembangan dan pengujian aplikasi web
-            </span>
-            , termasuk pengujian REST API, dokumentasi sistem, serta
-            pengembangan frontend menggunakan ReactJS. Saya tertarik untuk terus
-            berkembang sebagai{" "}
-            <span className="text-indigo-300 font-medium">
-              Junior Software Developer
-            </span>
-            .
-          </Motion.p>
+            {[
+              ["Frontend", "ReactJS, JavaScript, HTML, CSS, Tailwind CSS"],
+              ["Backend", "C#, ASP.NET Core, Node.js, Express.js"],
+              ["Database", "MySQL, SQL Server, PostgreSQL"],
+            ].map(([bidang, teknologi]) => (
+              <div key={bidang} className="flex gap-3 px-4 py-3 text-xs sm:text-sm">
+                <dt className="w-20 shrink-0 font-semibold text-teal-300">{bidang}</dt>
+                <dd className="text-gray-200">{teknologi}</dd>
+              </div>
+            ))}
+          </dl>
 
-          <Motion.div
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.55 }}
-            className="mt-6 flex flex-wrap gap-2 justify-center lg:justify-start"
-          >
-            <span
-              className="px-3 py-1.5 rounded-full text-xs sm:text-sm
-                         bg-white/5 border border-white/10 text-gray-300"
-            >
-              Pengembangan & Pengujian Sistem
-            </span>
-
-            <span
-              className="px-3 py-1.5 rounded-full text-xs sm:text-sm
-                         bg-white/5 border border-white/10 text-gray-300"
-            >
-              Dokumentasi
-            </span>
-
-            <span
-              className="px-3 py-1.5 rounded-full text-xs sm:text-sm
-                         bg-white/5 border border-white/10 text-gray-300"
-            >
-              Pelayanan & Administrasi
-            </span>
-          </Motion.div>
-
-          <Motion.div
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.7 }}
-            className="mt-8 flex flex-col sm:flex-row gap-4 
-                       justify-center lg:justify-start"
-          >
-            <Link
-              to="/experience"
-              className="group px-6 py-3 rounded-full 
-                         bg-gradient-to-r from-teal-500 to-blue-500 
-                         text-white font-semibold flex items-center 
-                         justify-center gap-2 shadow-lg shadow-blue-500/20
-                         transition-all duration-300
-                         hover:scale-105 hover:shadow-blue-500/40
-                         w-full sm:w-auto"
-            >
-              Lihat Pengalaman
-              <FaArrowRight
-                className="transition-transform duration-300 
-                           group-hover:translate-x-1"
-              />
-            </Link>
-
+          <div className="mt-7 flex flex-col sm:flex-row gap-3 justify-center lg:justify-start">
             <Link
               to="/projects"
-              className="group px-6 py-3 rounded-full 
-                         border border-white/20 text-gray-200
-                         flex items-center justify-center gap-2
-                         hover:bg-white/10 hover:border-teal-400
-                         transition-all duration-300
-                         w-full sm:w-auto"
+              className="px-6 py-3 rounded-full bg-gradient-to-r from-teal-500 to-blue-500
+                         text-white font-semibold flex items-center justify-center gap-2
+                         hover:brightness-110 transition"
             >
-              <FaFolderOpen className="text-teal-300" />
+              <FaFolderOpen />
               Lihat Proyek
             </Link>
-          </Motion.div>
-        </div>
+            <Link
+              to="/contact"
+              className="px-6 py-3 rounded-full border border-white/20 text-gray-200
+                         flex items-center justify-center gap-2
+                         hover:bg-white/10 hover:border-teal-400 transition"
+            >
+              <FaEnvelope className="text-teal-300" />
+              Hubungi Saya
+            </Link>
+          </div>
+        </Motion.div>
       </section>
 
       <section
         id="about"
-        className="relative px-6 sm:px-8 py-16 sm:py-20 lg:py-24 max-w-6xl mx-auto 
-                   grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-center"
+        className="relative px-6 sm:px-8 py-16 sm:py-20 lg:py-24 max-w-3xl mx-auto"
       >
         <div className="absolute inset-0 -z-10">
           <div
@@ -213,27 +120,10 @@ export default function Hero() {
         </div>
 
         <Motion.div
-          initial={{ x: -30, opacity: 0 }}
-          whileInView={{ x: 0, opacity: 1 }}
+          initial={{ y: 20, opacity: 0 }}
+          whileInView={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.6 }}
-          className="flex justify-center"
-        >
-          <img
-            src={profile.image}
-            alt={profile.nama}
-            className="rounded-2xl object-cover 
-                       w-64 h-64 sm:w-80 sm:h-80 md:w-96 md:h-96 
-                       lg:w-[28rem] lg:h-[28rem]
-                       border border-white/10 
-                       shadow-lg shadow-purple-500/40"
-          />
-        </Motion.div>
-
-        <Motion.div
-          initial={{ x: 30, opacity: 0 }}
-          whileInView={{ x: 0, opacity: 1 }}
-          transition={{ duration: 0.6 }}
-          className="text-center lg:text-left"
+          className="text-center"
         >
           <h2
             className="text-3xl sm:text-4xl font-bold mb-6 

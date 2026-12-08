@@ -227,7 +227,7 @@ export const training = [
 
 export const profile = {
   nama: "Vira Narullita",
-  title: "Junior Software Developer | D3 Manajemen Informatika",
+  title: "Fullstack Developer | D3 Manajemen Informatika",
   email: "viranarullita3@gmail.com",
   lokasi: "Bandung, Jawa Barat, Indonesia",
   foto: "/Foto.png",
